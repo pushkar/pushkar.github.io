@@ -1,0 +1,63 @@
+---
+import '../styles/fonts.css';
+const { title, excerpt, tags = [], type = 'page', feature } = Astro.props;
+const name = 'Pushkar Kolhe';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const preview = new URL(feature || '/images/me.jpg', Astro.site);
+const links = [
+  ['Teaching', '/teaching/'],
+  ['Blog', '/blog/'],
+  ['Comedy', '/comedy/'],
+  ['Research', '/research/'],
+  ['The ML Dude', 'http://themldude.com/'],
+];
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title ? title + ' – ' + name : name}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={excerpt} />
+    <meta name="keywords" content={tags.join(', ')} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={title || name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content={excerpt} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={preview} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@pushkar3" />
+    <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="Pushkar Kolhe Feed" />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+  </head>
+  <body class={type}>
+    <div class="navigation-wrapper">
+      <div class="site-name"><a href="/">{name}</a></div>
+      <div class="top-navigation">
+        <nav id="site-nav" class="nav">
+          <button type="button" id="menutoggle" class="navtoogle navicon-lines-button x" aria-expanded="false" aria-controls="links">
+            <span class="navicon-lines"></span>menu
+          </button>
+          <ul id="links">
+            {links.map(([label, href]) => (
+              <li><a href={href} target={href.startsWith('http') ? '_blank' : undefined}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <slot />
+    <script>
+      const menu = document.querySelector('#menutoggle')!;
+      document.documentElement.className = 'js';
+      document.addEventListener('click', event => {
+        const open = menu.contains(event.target as Node) && !menu.classList.contains('active');
+        menu.classList.toggle('active', open);
+        menu.setAttribute('aria-expanded', String(open));
+      });
+    </script>
+  </body>
+</html>

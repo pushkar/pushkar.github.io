@@ -1,0 +1,52 @@
+---
+import Site from './Site.astro';
+const { frontmatter, headings = [] } = Astro.props;
+const { title, toc, feature, blog } = frontmatter;
+const socials = [
+  ['Email', 'envelope-square', 'mailto:pushkar@cc.gatech.edu'],
+  ['Twitter', 'twitter-square', 'https://twitter.com/pushkar3'],
+  ['Instagram', 'instagram', 'https://instagram.com/pushkar3'],
+  ['Github', 'github', 'https://github.com/pushkar'],
+];
+---
+<Site {...frontmatter} type={blog ? 'post-index' : 'page'}>
+  {feature && <div class="image-wrap">
+    <img src={feature} alt="Mount Muir" />
+    <span class="image-credit">Photo Credit: Me!</span>
+  </div>}
+  <main id={blog ? undefined : 'main'}>
+    <div class="article-author-side">
+      <img src="/images/me.jpg" class="bio-photo" alt="Pushkar Kolhe bio photo" />
+      <h3>Pushkar Kolhe</h3>
+      <p>A carbon-based robot</p>
+      {socials.map(([label, icon, href]) => (
+        <a href={href} class="author-social" target="_blank"><i class={'fa fa-' + icon}></i> {label}</a>
+      ))}
+    </div>
+    {blog ? <div id="index"><h1>{title}</h1><slot /></div> : (
+      <article>
+        <h1>{title}</h1>
+        <div class="article-wrap">
+          {toc && <section id="table-of-contents" class="toc">
+            <header><h3><button aria-expanded="true" aria-controls="drawer">Overview</button></h3></header>
+            <div id="drawer">
+              <ul id="markdown-toc">
+                {headings.map(({ slug, text }) => <li><a href={'#' + slug} id={'markdown-toc-' + slug}>{text}</a></li>)}
+              </ul>
+            </div>
+          </section>}
+          <slot />
+        </div>
+      </article>
+    )}
+  </main>
+  <div class="footer-wrap"><footer></footer></div>
+</Site>
+<script>
+  const toggle = document.querySelector('.toc button');
+  toggle?.addEventListener('click', () => {
+    const drawer = document.getElementById('drawer')!;
+    drawer.hidden = !drawer.hidden;
+    toggle.setAttribute('aria-expanded', String(!drawer.hidden));
+  });
+</script>

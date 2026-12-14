@@ -1,0 +1,24 @@
+---
+import Site from '../layouts/Site.astro';
+
+const photos = [
+  { src: '/images/rainier_ridge_walk.jpg', caption: 'Climbing down Mt. Rainier. Near Inghram Flats..' },
+  { src: '/images/baker.jpg', caption: 'AAC Crevasse Rescue Training on Mt. Baker.' },
+  { src: '/images/adams1.jpg', caption: 'Camping on Mt. Adams.' },
+  { src: '/images/muir.jpg', caption: 'Climbing to the summit of Mt. Muir.' },
+  { src: '/images/rainier.jpg', caption: 'Mt. Rainier. View of Disappointment Cleaver from Camp Muir.' },
+  { src: '/images/williamson.jpg', caption: 'Mt. Williamson. View of the Williamson Bowl.' },
+];
+---
+<Site type="home" excerpt="Pushkar Kolhe." tags={['pushkar', 'kolhe']}>
+  <main style="text-align:center">
+    <p>&nbsp;</p>
+    {photos.map(({ src, caption }) => (
+      <>
+        <p><small>{caption}</small></p>
+        <p><img src={src} alt={caption} /></p>
+      </>
+    ))}
+    <p>&nbsp;</p>
+  </main>
+</Site>
