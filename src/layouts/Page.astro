@@ -2,6 +2,7 @@
 import Site from './Site.astro';
 const { frontmatter, headings = [] } = Astro.props;
 const { title, toc, feature, blog } = frontmatter;
+const sections = headings.filter(({ depth }) => !frontmatter.tocDepth || depth <= frontmatter.tocDepth);
 const socials = [
   ['Email', 'envelope-square', 'mailto:pushkar@cc.gatech.edu'],
   ['Twitter', 'twitter-square', 'https://twitter.com/pushkar3'],
@@ -26,12 +27,12 @@ const socials = [
     {blog ? <div id="index"><h1>{title}</h1><slot /></div> : (
       <article>
         <h1>{title}</h1>
-        <div class="article-wrap">
+        <div class="article-wrap" data-page={Astro.url.pathname}>
           {toc && <section id="table-of-contents" class="toc">
             <header><h3><button aria-expanded="true" aria-controls="drawer">Overview</button></h3></header>
             <div id="drawer">
               <ul id="markdown-toc">
-                {headings.map(({ slug, text }) => <li><a href={'#' + slug} id={'markdown-toc-' + slug}>{text}</a></li>)}
+                {sections.map(({ slug, text }) => <li><a href={'#' + slug} id={'markdown-toc-' + slug}>{text}</a></li>)}
               </ul>
             </div>
           </section>}
